@@ -1,12 +1,8 @@
-//this is the rulebook;
-// 1.each the form some new, custom rules.
-// 2.Check all the fields against the rules before letting the user send the message.
 $(function () {
-  //"Hey plugin, I'm creating a new rule called 'strictPhone'."
   $.validator.addMethod(
     'strictPhone',
     function (value, element) {
-      return this.optional(element) || /^[0-9]{10,}$/.test(value); //regex /*/ ^ shows start from beginning, 0-9 validates digit and 10, says "> ten numbers" on previous remark
+      return this.optional(element) || /^[0-9]{10,}$/.test(value);
     },
     'Enter a valid phone number (digits only, min 10)'
   );
@@ -15,16 +11,10 @@ $(function () {
     'strictEmail',
     function (value, element) {
       return this.optional(element) || /^[^\s@]+@[^\s@]+\.com$/.test(value);
-      //[...]: Matches any single character inside the brackets.
-      //When ^ is the first thing inside the [], it inverts the meaning. It now means "Match any character NOT in here."
-      //\s: Matches any whitespace (a space, a tab, etc.).
-      //So, [^\s@] means "any single character that is NOT a space and NOT an '@' symbol."
-      //\. tells it, "No, I mean a literal dot."
     },
     'Enter a valid email with @ and .com'
   );
 
-  //this is the main part. It says, "OK, let's use all these rules on our form (the one with id="contactForm")."
   $('#contactForm').validate({
     onkeyup: function (element) {
       $(element).valid();
